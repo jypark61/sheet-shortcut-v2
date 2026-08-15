@@ -3,95 +3,116 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>시트 바로가기</title>
+  <title>CMS SCIENCE</title>
 
   <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#111111">
-
-  <!-- iOS 홈화면 아이콘(사파리) -->
   <link rel="apple-touch-icon" href="./icon.png">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; line-height: 1.5; }
-    .card { max-width: 720px; margin: 0 auto; border: 1px solid #ddd; border-radius: 14px; padding: 18px; }
-    button { padding: 12px 14px; border-radius: 12px; border: 1px solid #111; background: #111; color: #fff; cursor: pointer; }
-    button[disabled] { opacity: .5; cursor: not-allowed; }
-    .muted { color: #666; font-size: 14px; }
-    code { background: #f6f6f6; padding: 2px 6px; border-radius: 6px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f6f7fb;
+      color: #111827;
+    }
+    .card {
+      width: min(92vw, 520px);
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 16px 50px rgba(15,23,42,.08);
+      text-align: center;
+    }
+    .logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: #6b7280; line-height: 1.6; margin: 8px 0 18px; }
+    .buttons { display: grid; gap: 10px; }
+    button, a {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    #installBtn { background: #111827; color: white; display: none; }
+    #openBtn { background: #eef2ff; color: #111827; }
+    .hint { margin-top: 16px; font-size: 13px; color: #6b7280; }
   </style>
-</head>
-<body>
-  <div class="card">
-    <h1 style="margin:0 0 10px;">📄 CMS SCIENCE</h1>
-
-    <p class="muted" id="msg" style="margin-top:0;">
-      설치 버튼이 보이지 않으면 크롬 메뉴(⋮)에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.
-    </p>
-
-    <button id="installBtn" disabled style="display:none;">앱 설치하기</button>
-
-    <p class="muted" style="margin:14px 0 0;">
-      카카오톡/인앱브라우저로 열렸다면 우측 하단 <code>⋮</code> → <b>기본 브라우저로 열기</b>로 열면 설치가 잘 됩니다.
-      <br>
-      iPhone(Safari): 공유 버튼(⬆️) → <b>홈 화면에 추가</b>
-    </p>
-  </div>
 
   <script>
-    const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTRE2oiQmGrnIhommSOh2RT39dbibD88RjnLkGjSiKfLwOi4XqOjcmDuTTQsKzo0_epB5nNBUe4v26I/pubhtml?gid=1694078977&single=true";
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx33IR9o7ZWvHf82OAF0ge36BkwzjWA5akHQGWDqL-oBT3KI1EMRGA9v4yutS6YxyVNsQ/exec";
 
-    // 1) "설치된 앱(standalone)"으로 실행된 경우 → 바로 시트로 이동
-    const isStandalone =
+    // 설치된 앱(PWA)에서 실행하거나 manifest의 start_url로 실행한 경우
+    // 중간 화면 없이 바로 Apps Script 웹앱으로 이동합니다.
+    const params = new URLSearchParams(location.search);
+    const launchedFromInstalledApp =
+      params.get("launch") === "app" ||
       window.matchMedia("(display-mode: standalone)").matches ||
-      window.matchMedia("(display-mode: fullscreen)").matches ||
-      window.matchMedia("(display-mode: minimal-ui)").matches ||
-      window.navigator.standalone === true; // iOS Safari
+      window.navigator.standalone === true;
 
-    if (isStandalone) {
-      // 앱 아이콘 클릭 → 즉시 시트로
-      location.replace(SHEET_URL);
+    if (launchedFromInstalledApp) {
+      location.replace(WEBAPP_URL);
     }
+  </script>
+</head>
 
-    // 2) 설치에 필요한 서비스워커 등록
+<body>
+  <main class="card">
+    <img class="logo" src="./icon.png" alt="CMS SCIENCE">
+    <h1>CMS SCIENCE</h1>
+    <p>
+      홈 화면 또는 바탕화면에 설치하면 이후 아이콘을 눌렀을 때
+      CMS SCIENCE 웹앱으로 바로 접속합니다.
+    </p>
+
+    <div class="buttons">
+      <button id="installBtn" type="button">CMS SCIENCE 설치</button>
+      <a id="openBtn" href="https://script.google.com/macros/s/AKfycbx33IR9o7ZWvHf82OAF0ge36BkwzjWA5akHQGWDqL-oBT3KI1EMRGA9v4yutS6YxyVNsQ/exec" rel="noopener">웹앱 바로 열기</a>
+    </div>
+
+    <div class="hint">
+      카카오톡에서 열었다면 우측 상단 메뉴에서 기본 브라우저로 연 뒤 설치하세요.<br>
+      iPhone Safari는 공유 → 홈 화면에 추가를 사용합니다.
+    </div>
+  </main>
+
+  <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./service-worker.js", { scope: "./" });
+      navigator.serviceWorker.register("./service-worker.js");
     }
 
-    // 3) 설치 버튼: beforeinstallprompt 잡아서 "앱 설치"만 노출
     let deferredPrompt = null;
     const installBtn = document.getElementById("installBtn");
-    const msg = document.getElementById("msg");
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-
-      installBtn.style.display = "inline-block";
-      installBtn.disabled = false;
-      msg.innerHTML = "아래 버튼을 눌러 <b>앱 설치</b>를 진행하세요.";
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.style.display = "block";
     });
 
     installBtn.addEventListener("click", async () => {
       if (!deferredPrompt) return;
-
       deferredPrompt.prompt();
       await deferredPrompt.userChoice;
-
       deferredPrompt = null;
-      installBtn.disabled = true;
-      msg.textContent = "설치가 완료되면 바탕화면/앱 목록의 아이콘으로 실행하세요.";
-    });
-
-    // (선택) 이미 설치된 경우 메시지 정리
-    window.addEventListener("appinstalled", () => {
-      installBtn.disabled = true;
-      msg.textContent = "설치 완료! 바탕화면/앱 목록의 아이콘으로 실행하면 시트로 바로 연결됩니다.";
+      installBtn.style.display = "none";
     });
   </script>
 </body>
 </html>
-
-
-
