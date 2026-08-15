@@ -1,6 +1,7 @@
 {
-  "name": "CMS SCIENCE",
-  "short_name": "CMS SCIENCE",
+  "id": "./cms-science-v2",
+  "name": "CMS SCIENCE NEW",
+  "short_name": "CMS NEW",
   "start_url": "./index.html?launch=app",
   "scope": "./",
   "display": "standalone",
