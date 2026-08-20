@@ -6,7 +6,7 @@
   <title>CMS SCIENCE API</title>
 
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -62,7 +62,7 @@
       cursor: pointer;
       text-decoration: none;
     }
-    #installBtn { display: block; background: #111827; color: #fff; }
+    #installBtn { display: none; background: #111827; color: #fff; }
     #openBtn { background: #eef2ff; color: #111827; }
     .hint { margin-top: 17px; color: #6b7280; font-size: 13px; line-height: 1.6; }
   </style>
@@ -83,12 +83,12 @@
 </head>
 <body>
   <main class="card">
-    <img class="logo" src="../icon.png" alt="CMS SCIENCE API">
+    <img class="logo" src="./icon.png" alt="CMS SCIENCE API">
     <div class="badge">학부모용 바로가기</div>
     <h1>CMS SCIENCE API</h1>
     <p>
       CMS SCIENCE API 바로가기를 설치해주세요.<br>
-      설치 후 아이콘을 누르면 웹앱으로 바로 접속합니다.
+      설치 후 아이콘을 누르면 학생 웹앱으로 바로 접속합니다.
     </p>
 
     <div class="buttons">
@@ -111,33 +111,18 @@
     let deferredPrompt = null;
     const installBtn = document.getElementById("installBtn");
 
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       deferredPrompt = event;
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredPrompt = null;
-      installBtn.textContent = "설치 완료";
-      installBtn.disabled = true;
+      installBtn.style.display = "block";
     });
 
     installBtn.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        return;
-      }
-
-      if (isIOS) {
-        alert("iPhone에서는 Safari의 공유 버튼 → 홈 화면에 추가를 선택해주세요.");
-        return;
-      }
-
-      alert("설치창이 바로 뜨지 않으면 Chrome 또는 Edge의 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택해주세요. 브라우저가 설치 가능 여부를 확인한 뒤 설치창이 활성화될 수 있습니다.");
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
     });
   </script>
 </body>

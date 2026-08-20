@@ -1,5 +1,5 @@
 {
-  "id": "./",
+  "id": "/sheet-shortcut-v2/cms-science-api",
   "name": "CMS SCIENCE API",
   "short_name": "CMS SCIENCE API",
   "start_url": "./index.html?launch=app",
@@ -9,7 +9,7 @@
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "../icon.png",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
