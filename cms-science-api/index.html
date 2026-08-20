@@ -62,7 +62,7 @@
       cursor: pointer;
       text-decoration: none;
     }
-    #installBtn { display: none; background: #111827; color: #fff; }
+    #installBtn { display: block; background: #111827; color: #fff; }
     #openBtn { background: #eef2ff; color: #111827; }
     .hint { margin-top: 17px; color: #6b7280; font-size: 13px; line-height: 1.6; }
   </style>
@@ -99,7 +99,7 @@
     <div class="hint">
       Android/PC: Chrome 또는 Edge에서 설치 버튼을 누르세요.<br>
       iPhone: Safari에서 공유 → 홈 화면에 추가를 선택하세요.<br>
-      카카오톡 내부 브라우저에서는 우측 상단 메뉴 → 기본 브라우저로 열기를 권장합니다.
+      카카오톡 내부 브라우저에서는 우측 하단 점3개 → 기본(다른) 브라우저로 열기를 권장합니다.
     </div>
   </main>
 
@@ -111,18 +111,33 @@
     let deferredPrompt = null;
     const installBtn = document.getElementById("installBtn");
 
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       deferredPrompt = event;
-      installBtn.style.display = "block";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installBtn.textContent = "설치 완료";
+      installBtn.disabled = true;
     });
 
     installBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.style.display = "none";
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+
+      if (isIOS) {
+        alert("iPhone에서는 Safari의 공유 버튼 → 홈 화면에 추가를 선택해주세요.");
+        return;
+      }
+
+      alert("설치창이 바로 뜨지 않으면 Chrome 또는 Edge의 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택해주세요. 브라우저가 설치 가능 여부를 확인한 뒤 설치창이 활성화될 수 있습니다.");
     });
   </script>
 </body>
